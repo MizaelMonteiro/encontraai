@@ -1,0 +1,81 @@
+<div class="pagina">
+
+  <header class="cabecalho">
+    <a routerLink="/inicio" class="logo">EncontraAí</a>
+
+    <a routerLink="/inicio">Voltar ao início</a>
+  </header>
+
+  <main class="conteudo">
+
+    <h1>Minhas denúncias</h1>
+
+    <p class="subtitulo">
+      Acompanhe as denúncias que você realizou.
+    </p>
+
+    @if (carregando) {
+      <p>Carregando denúncias...</p>
+    }
+
+    @if (mensagemErro) {
+      <p class="erro">{{ mensagemErro }}</p>
+    }
+
+    @if (!carregando && !mensagemErro && denuncias.length === 0) {
+      <div class="vazio">
+        <h2>Nenhuma denúncia registrada.</h2>
+        <p>As denúncias que você realizar aparecerão aqui.</p>
+      </div>
+    }
+
+    @if (!carregando && denuncias.length > 0) {
+
+      <div class="lista">
+
+        @for (denuncia of denuncias; track denuncia.id) {
+
+          <article class="card">
+
+            <h2>{{ denuncia.titulo || 'Publicação denunciada' }}</h2>
+
+            <p>
+              <strong>Motivo:</strong> {{ denuncia.motivo }}
+            </p>
+
+            <p>
+              <strong>Descrição:</strong>
+              {{ denuncia.descricao || 'Nenhuma descrição adicional.' }}
+            </p>
+
+            <p>
+              <strong>Data:</strong>
+              {{ denuncia.criada_em | date:'dd/MM/yyyy HH:mm' }}
+            </p>
+
+            <span class="status" [attr.data-status]="denuncia.status">
+              {{
+                denuncia.status === 'pendente' ? 'Pendente' :
+                denuncia.status === 'analisada' ? 'Em análise' :
+                'Resolvida'
+              }}
+            </span>
+
+            <a
+              [routerLink]="['/publicacao', denuncia.publicacao_id]"
+              class="botao"
+            >
+              Ver publicação
+            </a>
+
+          </article>
+
+        }
+
+      </div>
+
+    }
+
+  </main>
+
+</div>

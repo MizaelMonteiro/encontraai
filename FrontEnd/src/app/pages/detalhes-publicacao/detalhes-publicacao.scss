@@ -1,0 +1,137 @@
+.detalhes-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 35px;
+
+  h1 {
+    color: #2563eb;
+  }
+
+  a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+  }
+}
+
+.detalhes-card {
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.tipo {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+
+  &.perdido {
+    background-color: #fee2e2;
+    color: #b91c1c;
+  }
+
+  &.encontrado {
+    background-color: #dcfce7;
+    color: #15803d;
+  }
+}
+
+.informacoes-principais {
+  h2 {
+    margin-top: 18px;
+    color: #1e293b;
+  }
+
+  .descricao {
+    color: #475569;
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+}
+
+.galeria,
+.informacoes {
+  margin-top: 35px;
+
+  h3 {
+    color: #1e293b;
+    margin-bottom: 18px;
+  }
+}
+
+.lista-imagens {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+
+  img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1px solid #e2e8f0;
+  }
+}
+
+.informacoes {
+  p {
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+  }
+
+  strong {
+    color: #1e293b;
+  }
+}
+
+.mensagem {
+  text-align: center;
+  padding: 30px;
+  color: #475569;
+
+  &.erro {
+    color: #b91c1c;
+  }
+}
+
+@media (max-width: 600px) {
+  .detalhes-container {
+    padding: 15px;
+  }
+
+  .detalhes-card {
+    padding: 20px;
+  }
+
+  .cabecalho {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.botao-denunciar {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 11px 16px;
+  background: #dc2626;
+  color: white;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.botao-denunciar:hover {
+  background: #b91c1c;
+}

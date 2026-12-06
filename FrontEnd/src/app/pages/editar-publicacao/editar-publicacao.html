@@ -1,0 +1,131 @@
+<div class="pagina">
+
+  <header class="cabecalho">
+    <a routerLink="/inicio" class="logo">EncontraAí</a>
+    <a routerLink="/minhas-publicacoes" class="voltar">
+      Voltar às minhas publicações
+    </a>
+  </header>
+
+  <main class="conteudo">
+
+    <h1>Editar publicação</h1>
+    <p class="subtitulo">
+      Atualize as informações do objeto publicado.
+    </p>
+
+    @if (carregando) {
+      <p>Carregando publicação...</p>
+    }
+
+    @if (!carregando && !mensagemErro.includes('Identificador') &&
+         dados.titulo) {
+
+      <form (ngSubmit)="salvarAlteracoes()">
+
+        <div class="campo">
+          <label for="tipo">Tipo de publicação</label>
+
+          <select
+            id="tipo"
+            name="tipo"
+            [(ngModel)]="dados.tipo"
+            required
+          >
+            <option value="perdido">Objeto perdido</option>
+            <option value="encontrado">Objeto encontrado</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="titulo">Título</label>
+
+          <input
+            id="titulo"
+            name="titulo"
+            type="text"
+            [(ngModel)]="dados.titulo"
+            maxlength="150"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="descricao">Descrição</label>
+
+          <textarea
+            id="descricao"
+            name="descricao"
+            [(ngModel)]="dados.descricao"
+            rows="5"
+            required
+          ></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="categoria">Categoria</label>
+
+          <select
+            id="categoria"
+            name="categoria"
+            [(ngModel)]="dados.categoria_id"
+            required
+          >
+            <option [ngValue]="0" disabled>
+              Selecione uma categoria
+            </option>
+
+            @for (categoria of categorias; track categoria.id) {
+              <option [ngValue]="categoria.id">
+                {{ categoria.nome }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="data">Data da ocorrência</label>
+
+          <input
+            id="data"
+            name="data"
+            type="date"
+            [(ngModel)]="dados.data_ocorrencia"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="local">Local da ocorrência</label>
+
+          <input
+            id="local"
+            name="local"
+            type="text"
+            [(ngModel)]="dados.local"
+            required
+          >
+        </div>
+
+        @if (mensagemErro) {
+          <p class="mensagem erro">{{ mensagemErro }}</p>
+        }
+
+        @if (mensagemSucesso) {
+          <p class="mensagem sucesso">{{ mensagemSucesso }}</p>
+        }
+
+        <button type="submit" [disabled]="salvando">
+          {{ salvando ? 'Salvando...' : 'Salvar alterações' }}
+        </button>
+
+      </form>
+    }
+
+    @if (mensagemErro && !dados.titulo) {
+      <p class="mensagem erro">{{ mensagemErro }}</p>
+    }
+
+  </main>
+
+</div>

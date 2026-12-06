@@ -1,0 +1,69 @@
+<div class="pagina">
+
+  <header class="cabecalho">
+    <a routerLink="/inicio" class="logo">EncontraAí</a>
+
+    <a routerLink="/inicio" class="voltar">
+      Voltar ao início
+    </a>
+  </header>
+
+  <main class="conteudo">
+
+    <h1>Denunciar publicação</h1>
+
+    <p class="subtitulo">
+      Informe o motivo pelo qual considera esta publicação inadequada.
+      Nossa equipe analisará a denúncia.
+    </p>
+
+    <form (ngSubmit)="enviarDenuncia()">
+
+      <div class="campo">
+        <label for="motivo">Motivo da denúncia</label>
+
+        <select
+          id="motivo"
+          name="motivo"
+          [(ngModel)]="dados.motivo"
+          required
+        >
+          <option value="">Selecione um motivo</option>
+
+          @for (motivo of motivos; track motivo) {
+            <option [value]="motivo">
+              {{ motivo }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="descricao">Descrição adicional</label>
+
+        <textarea
+          id="descricao"
+          name="descricao"
+          [(ngModel)]="dados.descricao"
+          rows="5"
+          placeholder="Explique o motivo da denúncia, se necessário..."
+        ></textarea>
+      </div>
+
+      @if (mensagemErro) {
+        <p class="mensagem erro">{{ mensagemErro }}</p>
+      }
+
+      @if (mensagemSucesso) {
+        <p class="mensagem sucesso">{{ mensagemSucesso }}</p>
+      }
+
+      <button type="submit" [disabled]="carregando">
+        {{ carregando ? 'Enviando...' : 'Enviar denúncia' }}
+      </button>
+
+    </form>
+
+  </main>
+
+</div>

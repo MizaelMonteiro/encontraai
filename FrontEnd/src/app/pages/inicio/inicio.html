@@ -1,0 +1,139 @@
+<div class="inicio-container">
+
+  <header class="cabecalho">
+
+    <h1>EncontraAí</h1>
+
+    <nav>
+      @if (usuarioAtual?.tipo === 'administrador') {
+        <a href="/admin">Painel administrativo</a>
+      }
+      <a href="/inicio">Início</a>
+      <a href="/cadastro">Criar conta</a>
+      <a href="/nova-publicacao">Nova publicação</a>
+      <a href="/minhas-publicacoes">Minhas publicações</a>
+      <a href="/minhas-denuncias">Minhas denúncias</a>
+      <button class="botao-sair" (click)="sair()">
+        Sair
+      </button>
+    </nav>
+
+  </header>
+
+  <main>
+
+    <section class="apresentacao">
+
+      <h2>Encontre o que você perdeu. Devolva o que encontrou.</h2>
+
+      <p>
+        Ajude a conectar pessoas e objetos perdidos.
+      </p>
+
+    </section>
+
+    <section class="publicacoes">
+
+      <h2>Publicações recentes</h2>
+
+      <div class="filtros">
+
+        <input type="text" placeholder="Pesquisar por palavra-chave..." [(ngModel)]="filtros.busca">
+
+        <select [(ngModel)]="filtros.tipo">
+          <option [ngValue]="undefined">Todos os tipos</option>
+          <option value="perdido">Perdidos</option>
+          <option value="encontrado">Encontrados</option>
+        </select>
+
+        <select [(ngModel)]="filtros.categoria_id">
+          <option [ngValue]="undefined">Todas as categorias</option>
+
+          @for (categoria of categorias; track categoria.id) {
+          <option [ngValue]="categoria.id">
+            {{ categoria.nome }}
+          </option>
+          }
+        </select>
+
+        <input type="text" placeholder="Localização" [(ngModel)]="filtros.local">
+
+        <label>
+          Data inicial:
+          <input type="date" [(ngModel)]="filtros.data_inicio">
+        </label>
+
+        <label>
+          Data final:
+          <input type="date" [(ngModel)]="filtros.data_fim">
+        </label>
+
+        <select [(ngModel)]="filtros.status">
+          <option [ngValue]="undefined">Todas as situações</option>
+          <option value="ativo">Ativo</option>
+          <option value="em_negociacao">Em negociação</option>
+          <option value="recuperado">Recuperado</option>
+        </select>
+
+        <button type="button" (click)="pesquisar()">
+          Pesquisar
+        </button>
+
+        <button type="button" (click)="limparFiltros()">
+          Limpar filtros
+        </button>
+
+      </div>
+
+      @if (carregando) {
+      <p>Carregando publicações...</p>
+      }
+
+      @if (mensagemErro) {
+      <p>{{ mensagemErro }}</p>
+      }
+
+      @if (!carregando && !mensagemErro && publicacoes.length === 0) {
+      <p>Nenhuma publicação encontrada.</p>
+      }
+
+      @if (!carregando && publicacoes.length > 0) {
+
+      <div class="lista-publicacoes">
+
+        @for (publicacao of publicacoes; track publicacao.id) {
+
+        <div class="card-publicacao">
+
+          <span class="tipo" [class.perdido]="publicacao.tipo === 'perdido'"
+            [class.encontrado]="publicacao.tipo === 'encontrado'">
+            {{ publicacao.tipo === 'perdido' ? 'Perdido' : 'Encontrado' }}
+          </span>
+
+          <h3>{{ publicacao.titulo }}</h3>
+
+          <p>{{ publicacao.descricao }}</p>
+
+          <div class="informacoes">
+            <span>Categoria: {{ publicacao.nome_categoria }}</span>
+            <span>Local: {{ publicacao.local }}</span>
+            <span>Data: {{ publicacao.data_ocorrencia | date:'dd/MM/yyyy' }}</span>
+            <span>Publicado por: {{ publicacao.nome_usuario }}</span>
+          </div>
+          <a class="botao-detalhes" [routerLink]="['/publicacao', publicacao.id]">
+            Ver detalhes
+          </a>
+
+        </div>
+
+        }
+
+      </div>
+
+      }
+
+    </section>
+
+  </main>
+
+</div>

@@ -1,0 +1,179 @@
+<div class="pagina">
+
+  <header class="cabecalho">
+    <a routerLink="/inicio" class="logo">EncontraAí</a>
+
+    <nav>
+      <a routerLink="/inicio">Início</a>
+      <a routerLink="/minhas-publicacoes">Minhas publicações</a>
+    </nav>
+  </header>
+
+  <main class="conteudo">
+
+    <div class="titulo-pagina">
+      <div>
+        <h1>Painel administrativo</h1>
+        <p>Gerenciamento de denúncias e publicações.</p>
+      </div>
+    </div>
+
+    @if (!autorizado) {
+      <div class="aviso">
+        <h2>Acesso não autorizado</h2>
+        <p>Esta área está disponível somente para administradores.</p>
+      </div>
+    }
+
+    @if (autorizado) {
+
+      @if (mensagemSucesso) {
+        <p class="mensagem sucesso">{{ mensagemSucesso }}</p>
+      }
+
+      @if (mensagemErro) {
+        <p class="mensagem erro">{{ mensagemErro }}</p>
+      }
+
+      @if (carregando) {
+        <p class="mensagem">Carregando denúncias...</p>
+      }
+
+      @if (!carregando && denuncias.length === 0) {
+        <div class="vazio">
+          <h2>Nenhuma denúncia encontrada.</h2>
+          <p>As denúncias registradas pelos usuários aparecerão aqui.</p>
+        </div>
+      }
+
+      @if (!carregando && denuncias.length > 0) {
+
+        <div class="resumo">
+          <div class="resumo-card">
+            <span>Total de denúncias</span>
+            <strong>{{ denuncias.length }}</strong>
+          </div>
+
+          <div class="resumo-card">
+            <span>Pendentes</span>
+            <strong>
+              {{ denuncias.filter(d => d.status === 'pendente').length }}
+            </strong>
+          </div>
+
+          <div class="resumo-card">
+            <span>Resolvidas</span>
+            <strong>
+              {{ denuncias.filter(d => d.status === 'resolvida').length }}
+            </strong>
+          </div>
+        </div>
+
+        <div class="lista-denuncias">
+
+          @for (denuncia of denuncias; track denuncia.id) {
+
+            <article class="card-denuncia">
+
+              <div class="card-topo">
+                <h2>Denúncia #{{ denuncia.id }}</h2>
+
+                <span class="status" [attr.data-status]="denuncia.status">
+                  {{
+                    denuncia.status === 'pendente' ? 'Pendente' :
+                    denuncia.status === 'analisada' ? 'Em análise' :
+                    'Resolvida'
+                  }}
+                </span>
+              </div>
+
+              <div class="informacoes">
+
+                <p>
+                  <strong>Publicação:</strong>
+                  #{{ denuncia.publicacao_id }}
+                </p>
+
+                <p>
+                  <strong>Denunciante:</strong>
+                  {{ denuncia['nome_denunciante'] || 'Não informado' }}
+                </p>
+
+                <p>
+                  <strong>Autor da publicação:</strong>
+                  {{ denuncia['nome_autor'] || 'Não informado' }}
+                </p>
+
+                <p>
+                  <strong>Título:</strong>
+                  {{ denuncia['titulo_publicacao'] || 'Não informado' }}
+                </p>
+
+                <p>
+                  <strong>Motivo:</strong>
+                  {{ denuncia['motivo'] }}
+                </p>
+
+                <p>
+                  <strong>Descrição:</strong>
+                  {{ denuncia['descricao'] || 'Nenhuma descrição adicional.' }}
+                </p>
+
+                <p>
+                  <strong>Data:</strong>
+                  {{ denuncia['criada_em'] | date:'dd/MM/yyyy HH:mm' }}
+                </p>
+
+              </div>
+
+              <div class="acoes">
+
+                <a
+                  [routerLink]="['/publicacao', denuncia.publicacao_id]"
+                  class="botao-detalhes"
+                >
+                  Ver publicação
+                </a>
+
+                <div class="controle-status">
+
+                  <label>Atualizar denúncia:</label>
+
+                  <select
+                    #novoStatus
+                    [value]="denuncia.status"
+                    (change)="atualizarStatus(
+                      denuncia,
+                      $any(novoStatus).value
+                    )"
+                  >
+                    <option value="pendente">Pendente</option>
+                    <option value="analisada">Em análise</option>
+                    <option value="resolvida">Resolvida</option>
+                  </select>
+
+                </div>
+
+                <button
+                  type="button"
+                  class="botao-remover"
+                  (click)="removerPublicacao(denuncia)"
+                >
+                  Remover publicação
+                </button>
+
+              </div>
+
+            </article>
+
+          }
+
+        </div>
+
+      }
+
+    }
+
+  </main>
+
+</div>

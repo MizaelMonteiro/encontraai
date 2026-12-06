@@ -1,0 +1,162 @@
+.pagina-publicacao {
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+.cabecalho {
+  background: #ffffff;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.voltar {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.conteudo {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+h1 {
+  margin-bottom: 8px;
+  color: #1e293b;
+}
+
+.subtitulo {
+  color: #64748b;
+  margin-bottom: 30px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+label {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #334155;
+}
+
+input,
+select,
+textarea {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.mensagem {
+  margin-bottom: 15px;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.erro {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.sucesso {
+  color: #166534;
+  background: #dcfce7;
+}
+
+@media (max-width: 600px) {
+  .conteudo {
+    margin: 20px 12px;
+    padding: 22px;
+  }
+
+  .cabecalho {
+    padding: 18px;
+  }
+}
+
+.campo small {
+  margin-top: 7px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.galeria-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.preview-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preview-item img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.remover-imagem {
+  padding: 7px;
+  background: #dc2626;
+  font-size: 13px;
+}
+
+.remover-imagem:hover {
+  background: #b91c1c;
+}

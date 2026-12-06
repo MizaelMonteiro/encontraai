@@ -1,0 +1,105 @@
+<div class="pagina-publicacao">
+
+    <header class="cabecalho">
+        <a routerLink="/inicio" class="logo">EncontraAí</a>
+        <a routerLink="/inicio" class="voltar">Voltar ao início</a>
+    </header>
+
+    <main class="conteudo">
+
+        <h1>Nova publicação</h1>
+        <p class="subtitulo">
+            Compartilhe informações sobre um objeto perdido ou encontrado.
+        </p>
+
+        <form (ngSubmit)="criarPublicacao()">
+
+            <div class="campo">
+                <label for="tipo">Tipo de publicação</label>
+
+                <select id="tipo" name="tipo" [(ngModel)]="dados.tipo" required>
+                    <option value="perdido">Objeto perdido</option>
+                    <option value="encontrado">Objeto encontrado</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="titulo">Título</label>
+
+                <input type="text" id="titulo" name="titulo" [(ngModel)]="dados.titulo"
+                    placeholder="Ex.: Carteira preta" maxlength="150" required>
+            </div>
+
+            <div class="campo">
+                <label for="descricao">Descrição</label>
+
+                <textarea id="descricao" name="descricao" [(ngModel)]="dados.descricao"
+                    placeholder="Descreva as características do objeto..." rows="5" required></textarea>
+            </div>
+
+            <div class="campo">
+                <label for="categoria">Categoria</label>
+
+                <select id="categoria" name="categoria" [(ngModel)]="dados.categoria_id" required>
+                    <option [ngValue]="0" disabled>Selecione uma categoria</option>
+
+                    @for (categoria of categorias; track categoria.id) {
+                    <option [ngValue]="categoria.id">
+                        {{ categoria.nome }}
+                    </option>
+                    }
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="data">Data da ocorrência</label>
+
+                <input type="date" id="data" name="data" [(ngModel)]="dados.data_ocorrencia" required>
+            </div>
+
+            <div class="campo">
+                <label for="local">Local da ocorrência</label>
+
+                <input type="text" id="local" name="local" [(ngModel)]="dados.local"
+                    placeholder="Ex.: Biblioteca da universidade" required>
+            </div>
+            <div class="campo">
+                <label for="imagens">Imagens do objeto (máximo 5)</label>
+
+                <input type="file" id="imagens" accept="image/jpeg,image/png,image/webp" multiple
+                    (change)="selecionarImagens($event)">
+
+                <small>Formatos aceitos: JPG, PNG e WEBP. Máximo de 5 MB por imagem.</small>
+
+                @if (previews.length > 0) {
+                <div class="galeria-previews">
+                    @for (preview of previews; track $index) {
+                    <div class="preview-item">
+                        <img [src]="preview" alt="Prévia da imagem">
+
+                        <button type="button" class="remover-imagem" (click)="removerImagem($index)">
+                            Remover
+                        </button>
+                    </div>
+                    }
+                </div>
+                }
+            </div>
+
+            @if (mensagemErro) {
+            <p class="mensagem erro">{{ mensagemErro }}</p>
+            }
+
+            @if (mensagemSucesso) {
+            <p class="mensagem sucesso">{{ mensagemSucesso }}</p>
+            }
+
+            <button type="submit" [disabled]="carregando">
+                {{ carregando ? 'Publicando...' : 'Criar publicação' }}
+            </button>
+
+        </form>
+
+    </main>
+
+</div>
