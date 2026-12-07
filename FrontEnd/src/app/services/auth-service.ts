@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { Usuario } from '../models/usuario.model';
 
-const API_URL = 'http://localhost:3000/api';
+import { API_URL } from '../api-config';
 
 interface RespostaLogin {
   mensagem: string;

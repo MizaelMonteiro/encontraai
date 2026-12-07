@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Categoria } from '../models/categoria.model';
 
-const API_URL = 'http://localhost:3000/api';
+import { API_URL } from '../api-config';
 
 @Injectable({
   providedIn: 'root'

@@ -5,7 +5,7 @@ import { Publicacao } from '../models/publicacao.model';
 import { ImagemPublicacao } from '../models/imagem-publicacao.model';
 import { AuthService } from './auth-service';
 
-const API_URL = 'http://localhost:3000/api';
+import { API_URL } from '../api-config';
 
 export interface FiltrosPublicacao {
   busca?: string;

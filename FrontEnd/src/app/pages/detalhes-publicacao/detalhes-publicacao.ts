@@ -6,6 +6,7 @@ import { Publicacao } from '../../models/publicacao.model';
 import { ImagemPublicacao } from '../../models/imagem-publicacao.model';
 
 import { PublicacaoService } from '../../services/publicacao-service';
+import { API_BASE_URL } from '../../api-config';
 
 @Component({
   selector: 'app-detalhes-publicacao',
@@ -22,7 +23,7 @@ export class DetalhesPublicacao implements OnInit {
   carregando = true;
   mensagemErro = '';
 
-  private readonly uploadsUrl = 'http://localhost:3000';
+  private readonly uploadsUrl = API_BASE_URL
 
   constructor(
     private route: ActivatedRoute,
