@@ -49,7 +49,7 @@ async function iniciarServidor(): Promise<void> {
     try {
         const connection = await conexao.getConnection();
 
-        console.log('Conexão com MySQL estabelecida!');
+        console.log('Conexão com MySQL estabelecida');
 
         connection.release();
 

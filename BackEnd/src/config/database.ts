@@ -12,7 +12,11 @@ const conexao = mysql.createPool({
 
     waitForConnections: true,
     connectionLimit: 10,
-    queueLimit: 0
+    queueLimit: 0,
+    //corrigir erro "Erro ao conectar com MySQL: Error: Server requested authentication using caching_sha2_password"
+    ssl: {
+    rejectUnauthorized: false
+    },
 });
 
 export default conexao;
