@@ -2,10 +2,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
-import {
-  AdminService,
-  DenunciaAdmin
-} from '../../services/admin-service';
+import { AdminService, DenunciaAdmin } from '../../services/admin-service';
 
 import { AuthService } from '../../services/auth-service';
 
@@ -14,10 +11,9 @@ import { AuthService } from '../../services/auth-service';
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './admin.html',
-  styleUrl: './admin.scss'
+  styleUrl: './admin.scss',
 })
 export class Admin implements OnInit {
-
   denuncias: DenunciaAdmin[] = [];
 
   carregando = true;
@@ -29,7 +25,7 @@ export class Admin implements OnInit {
   constructor(
     private adminService: AdminService,
     private authService: AuthService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
@@ -58,20 +54,15 @@ export class Admin implements OnInit {
       error: (erro) => {
         console.error('Erro ao carregar denúncias:', erro);
 
-        this.mensagemErro =
-          erro.error?.mensagem || 'Não foi possível carregar as denúncias.';
+        this.mensagemErro = erro.error?.mensagem || 'Não foi possível carregar as denúncias.';
 
         this.carregando = false;
         this.cdr.markForCheck();
-      }
+      },
     });
   }
 
-  atualizarStatus(
-    denuncia: DenunciaAdmin,
-    status: 'pendente' | 'analisada' | 'resolvida'
-  ): void {
-
+  atualizarStatus(denuncia: DenunciaAdmin, status: 'pendente' | 'analisada' | 'resolvida'): void {
     this.mensagemErro = '';
     this.mensagemSucesso = '';
 
@@ -85,25 +76,19 @@ export class Admin implements OnInit {
       error: (erro) => {
         console.error('Erro ao atualizar denúncia:', erro);
 
-        this.mensagemErro =
-          erro.error?.mensagem || 'Não foi possível atualizar a denúncia.';
+        this.mensagemErro = erro.error?.mensagem || 'Não foi possível atualizar a denúncia.';
 
         this.cdr.markForCheck();
-      }
+      },
     });
   }
 
   removerPublicacao(denuncia: DenunciaAdmin): void {
-
-    const confirmar = confirm(
-      'Tem certeza de que deseja remover a publicação denunciada?'
-    );
+    const confirmar = confirm('Tem certeza de que deseja remover a publicação denunciada?');
 
     if (!confirmar) return;
 
-    this.adminService.removerPublicacao(
-      denuncia.publicacao_id
-    ).subscribe({
+    this.adminService.removerPublicacao(denuncia.publicacao_id).subscribe({
       next: () => {
         this.mensagemSucesso = 'Publicação removida com sucesso!';
         this.cdr.markForCheck();
@@ -111,12 +96,10 @@ export class Admin implements OnInit {
       error: (erro) => {
         console.error('Erro ao remover publicação:', erro);
 
-        this.mensagemErro =
-          erro.error?.mensagem || 'Não foi possível remover a publicação.';
+        this.mensagemErro = erro.error?.mensagem || 'Não foi possível remover a publicação.';
 
         this.cdr.markForCheck();
-      }
+      },
     });
   }
-
 }

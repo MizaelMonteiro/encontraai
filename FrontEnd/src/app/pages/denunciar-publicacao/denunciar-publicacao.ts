@@ -10,10 +10,9 @@ import { DenunciaService } from '../../services/denuncia-service';
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './denunciar-publicacao.html',
-  styleUrl: './denunciar-publicacao.scss'
+  styleUrl: './denunciar-publicacao.scss',
 })
 export class DenunciarPublicacao {
-
   publicacaoId: number;
 
   motivos = [
@@ -21,12 +20,12 @@ export class DenunciarPublicacao {
     'Informações falsas',
     'Publicação duplicada',
     'Objeto não relacionado',
-    'Outro'
+    'Outro',
   ];
 
   dados = {
     motivo: '',
-    descricao: ''
+    descricao: '',
   };
 
   carregando = false;
@@ -36,11 +35,9 @@ export class DenunciarPublicacao {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private denunciaService: DenunciaService
+    private denunciaService: DenunciaService,
   ) {
-    this.publicacaoId = Number(
-      this.route.snapshot.paramMap.get('id')
-    );
+    this.publicacaoId = Number(this.route.snapshot.paramMap.get('id'));
   }
 
   enviarDenuncia(): void {
@@ -59,29 +56,29 @@ export class DenunciarPublicacao {
 
     this.carregando = true;
 
-    this.denunciaService.criar({
-      publicacao_id: this.publicacaoId,
-      motivo: this.dados.motivo,
-      descricao: this.dados.descricao.trim()
-    }).subscribe({
-      next: (resposta) => {
-        this.mensagemSucesso =
-          resposta.mensagem || 'Denúncia enviada com sucesso!';
+    this.denunciaService
+      .criar({
+        publicacao_id: this.publicacaoId,
+        motivo: this.dados.motivo,
+        descricao: this.dados.descricao.trim(),
+      })
+      .subscribe({
+        next: (resposta) => {
+          this.mensagemSucesso = resposta.mensagem || 'Denúncia enviada com sucesso!';
 
-        this.carregando = false;
+          this.carregando = false;
 
-        setTimeout(() => {
-          this.router.navigateByUrl('/minhas-denuncias');
-        }, 1500);
-      },
-      error: (erro) => {
-        console.error('Erro ao registrar denúncia:', erro);
+          setTimeout(() => {
+            this.router.navigateByUrl('/minhas-denuncias');
+          }, 1500);
+        },
+        error: (erro) => {
+          console.error('Erro ao registrar denúncia:', erro);
 
-        this.mensagemErro =
-          erro.error?.mensagem || 'Não foi possível enviar a denúncia.';
+          this.mensagemErro = erro.error?.mensagem || 'Não foi possível enviar a denúncia.';
 
-        this.carregando = false;
-      }
-    });
+          this.carregando = false;
+        },
+      });
   }
 }

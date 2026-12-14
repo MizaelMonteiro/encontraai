@@ -11,102 +11,96 @@
   <main>
 
     @if (carregando) {
-      <p class="mensagem">Carregando publicação...</p>
+    <p class="mensagem">Carregando publicação...</p>
     }
 
     @if (mensagemErro) {
-      <div class="mensagem erro">
-        {{ mensagemErro }}
-      </div>
+    <div class="mensagem erro">
+      {{ mensagemErro }}
+    </div>
     }
 
     @if (publicacao) {
 
-      <article class="detalhes-card">
+    <article class="detalhes-card">
 
-        <div class="informacoes-principais">
+      <div class="informacoes-principais">
 
-          <span
-            class="tipo"
-            [class.perdido]="publicacao.tipo === 'perdido'"
-            [class.encontrado]="publicacao.tipo === 'encontrado'"
-          >
-            {{ publicacao.tipo === 'perdido' ? 'Objeto perdido' : 'Objeto encontrado' }}
-          </span>
+        <span class="tipo" [class.perdido]="publicacao.tipo === 'perdido'"
+          [class.encontrado]="publicacao.tipo === 'encontrado'">
+          {{ publicacao.tipo === 'perdido' ? 'Objeto perdido' : 'Objeto encontrado' }}
+        </span>
 
-          <h2>{{ publicacao.titulo }}</h2>
+        <h2>{{ publicacao.titulo }}</h2>
 
-          <p class="descricao">
-            {{ publicacao.descricao }}
-          </p>
+        <p class="descricao">
+          {{ publicacao.descricao }}
+        </p>
 
-        </div>
-        
+      </div>
 
-        <section class="galeria">
 
-          <h3>Fotografias do objeto</h3>
+      <section class="galeria">
 
-          @if (imagens.length > 0) {
+        <h3>Fotografias do objeto</h3>
 
-            <div class="lista-imagens">
+        @if (imagens.length > 0) {
 
-              @for (imagem of imagens; track imagem.id) {
+        <div class="lista-imagens">
 
-                <img
-                  [src]="obterUrlImagem(imagem.caminho_imagem)"
-                  [alt]="'Fotografia de ' + publicacao.titulo"
-                >
+          @for (imagem of imagens; track imagem.id) {
 
-              }
-
-            </div>
-
-          } @else {
-
-            <p>Nenhuma fotografia foi adicionada.</p>
+          <img [src]="obterUrlImagem(imagem.caminho_imagem)" [alt]="'Fotografia de ' + publicacao.titulo">
 
           }
 
-        </section>
+        </div>
 
-        <section class="informacoes">
+        } @else {
 
-          <h3>Informações da publicação</h3>
+        <p>Nenhuma fotografia foi adicionada.</p>
 
-          <p>
-            <strong>Categoria:</strong>
-            {{ publicacao.nome_categoria }}
-          </p>
+        }
 
-          <p>
-            <strong>Local:</strong>
-            {{ publicacao.local }}
-          </p>
+      </section>
 
-          <p>
-            <strong>Data da ocorrência:</strong>
-            {{ publicacao.data_ocorrencia | date:'dd/MM/yyyy' }}
-          </p>
+      <section class="informacoes">
 
-          <p>
-            <strong>Publicado por:</strong>
-            {{ publicacao.nome_usuario }}
-          </p>
+        <h3>Informações da publicação</h3>
 
-          <p>
-            <strong>Situação:</strong>
-            {{ publicacao.status === 'ativo' ? 'Ativo' :
-               publicacao.status === 'em_negociacao' ? 'Em negociação' :
-               'Recuperado' }}
-          </p>
+        <p>
+          <strong>Categoria:</strong>
+          {{ publicacao.nome_categoria }}
+        </p>
 
-        </section>
-        <a [routerLink]="['/denunciar-publicacao', publicacao.id]"class="botao-denunciar">
-            Denunciar publicação
-        </a>
+        <p>
+          <strong>Local:</strong>
+          {{ publicacao.local }}
+        </p>
 
-      </article>
+        <p>
+          <strong>Data da ocorrência:</strong>
+          {{ publicacao.data_ocorrencia | date:'dd/MM/yyyy' }}
+        </p>
+
+        <p>
+          <strong>Publicado por:</strong>
+          {{ publicacao.nome_usuario }}
+        </p>
+
+        <p>
+          <strong>Situação:</strong>
+          {{ publicacao.status === 'ativo' ? 'Ativo' :
+          publicacao.status === 'em_negociacao' ? 'Em negociação' :
+          'Recuperado' }}
+        </p>
+
+      </section>
+      <a [routerLink]="['/denunciar-publicacao', publicacao.id]" class="botao-denunciar">
+        Denunciar publicação
+      </a>
+
+    </article>
 
     }
 

@@ -13,22 +13,21 @@ import { API_BASE_URL } from '../../api-config';
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './detalhes-publicacao.html',
-  styleUrl: './detalhes-publicacao.scss'
+  styleUrl: './detalhes-publicacao.scss',
 })
 export class DetalhesPublicacao implements OnInit {
-
   publicacao: Publicacao | null = null;
   imagens: ImagemPublicacao[] = [];
 
   carregando = true;
   mensagemErro = '';
 
-  private readonly uploadsUrl = API_BASE_URL
+  private readonly uploadsUrl = API_BASE_URL;
 
   constructor(
     private route: ActivatedRoute,
     private publicacaoService: PublicacaoService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
@@ -44,9 +43,7 @@ export class DetalhesPublicacao implements OnInit {
   }
 
   carregarPublicacao(id: number): void {
-
     this.publicacaoService.buscarPorId(id).subscribe({
-
       next: (resposta) => {
         this.publicacao = resposta;
         this.carregando = false;
@@ -59,21 +56,19 @@ export class DetalhesPublicacao implements OnInit {
       error: (erro) => {
         console.error('Erro ao consultar publicação:', erro);
 
-        this.mensagemErro = erro.status === 404
-          ? 'Publicação não encontrada.'
-          : 'Não foi possível carregar os detalhes da publicação.';
+        this.mensagemErro =
+          erro.status === 404
+            ? 'Publicação não encontrada.'
+            : 'Não foi possível carregar os detalhes da publicação.';
 
         this.carregando = false;
         this.cdr.markForCheck();
-      }
-
+      },
     });
   }
 
   carregarImagens(id: number): void {
-
     this.publicacaoService.listarImagens(id).subscribe({
-
       next: (resposta) => {
         this.imagens = resposta;
         this.cdr.markForCheck();
@@ -81,13 +76,11 @@ export class DetalhesPublicacao implements OnInit {
 
       error: (erro) => {
         console.error('Erro ao carregar imagens:', erro);
-      }
-
+      },
     });
   }
 
   obterUrlImagem(caminho: string): string {
     return `${this.uploadsUrl}${caminho}`;
   }
-
 }

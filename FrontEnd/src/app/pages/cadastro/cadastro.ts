@@ -10,10 +10,9 @@ import { AuthService } from '../../services/auth-service';
   standalone: true,
   imports: [FormsModule, CommonModule],
   templateUrl: './cadastro.html',
-  styleUrl: './cadastro.scss'
+  styleUrl: './cadastro.scss',
 })
 export class Cadastro {
-
   nome = '';
   email = '';
   senha = '';
@@ -24,11 +23,10 @@ export class Cadastro {
 
   constructor(
     private authService: AuthService,
-    private router: Router
+    private router: Router,
   ) {}
 
   cadastrar(): void {
-
     this.mensagem = '';
     this.erro = '';
 
@@ -42,24 +40,24 @@ export class Cadastro {
       return;
     }
 
-    this.authService.cadastrar({
-      nome: this.nome,
-      email: this.email,
-      senha: this.senha
-    }).subscribe({
+    this.authService
+      .cadastrar({
+        nome: this.nome,
+        email: this.email,
+        senha: this.senha,
+      })
+      .subscribe({
+        next: (resposta) => {
+          this.mensagem = resposta.mensagem;
 
-      next: (resposta) => {
-        this.mensagem = resposta.mensagem;
+          setTimeout(() => {
+            this.router.navigateByUrl('/login');
+          }, 1500);
+        },
 
-        setTimeout(() => {
-          this.router.navigateByUrl('/login');
-        }, 1500);
-      },
-
-      error: (erro) => {
-        this.erro = erro.error?.mensagem || 'Erro ao realizar cadastro.';
-      }
-
-    });
+        error: (erro) => {
+          this.erro = erro.error?.mensagem || 'Erro ao realizar cadastro.';
+        },
+      });
   }
 }

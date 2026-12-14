@@ -14,10 +14,9 @@ import { PublicacaoService } from '../../services/publicacao-service';
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './editar-publicacao.html',
-  styleUrl: './editar-publicacao.scss'
+  styleUrl: './editar-publicacao.scss',
 })
 export class EditarPublicacao implements OnInit {
-
   id = 0;
   categorias: Categoria[] = [];
 
@@ -33,7 +32,7 @@ export class EditarPublicacao implements OnInit {
     descricao: '',
     categoria_id: 0,
     data_ocorrencia: '',
-    local: ''
+    local: '',
   };
 
   constructor(
@@ -41,7 +40,7 @@ export class EditarPublicacao implements OnInit {
     private router: Router,
     private publicacaoService: PublicacaoService,
     private categoriaService: CategoriaService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
@@ -65,7 +64,7 @@ export class EditarPublicacao implements OnInit {
       },
       error: (erro) => {
         console.error('Erro ao carregar categorias:', erro);
-      }
+      },
     });
   }
 
@@ -80,7 +79,7 @@ export class EditarPublicacao implements OnInit {
           data_ocorrencia: publicacao.data_ocorrencia
             ? publicacao.data_ocorrencia.substring(0, 10)
             : '',
-          local: publicacao.local
+          local: publicacao.local,
         };
 
         this.carregando = false;
@@ -96,7 +95,7 @@ export class EditarPublicacao implements OnInit {
 
         this.carregando = false;
         this.cdr.markForCheck();
-      }
+      },
     });
   }
 
@@ -119,8 +118,7 @@ export class EditarPublicacao implements OnInit {
 
     this.publicacaoService.editar(this.id, this.dados).subscribe({
       next: (resposta) => {
-        this.mensagemSucesso =
-          resposta.mensagem || 'Publicação atualizada com sucesso!';
+        this.mensagemSucesso = resposta.mensagem || 'Publicação atualizada com sucesso!';
 
         this.salvando = false;
         this.cdr.markForCheck();
@@ -132,12 +130,11 @@ export class EditarPublicacao implements OnInit {
       error: (erro) => {
         console.error('Erro ao editar publicação:', erro);
 
-        this.mensagemErro =
-          erro.error?.mensagem || 'Não foi possível atualizar a publicação.';
+        this.mensagemErro = erro.error?.mensagem || 'Não foi possível atualizar a publicação.';
 
         this.salvando = false;
         this.cdr.markForCheck();
-      }
+      },
     });
   }
 }

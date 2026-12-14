@@ -248,3 +248,13 @@ h1 {
   border-radius: 6px;
   margin-bottom: 15px;
 }
+
+
+.card-publicacao.publicacao-removida {
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+}
+
+.card-publicacao.publicacao-removida h2 {
+  color: #991b1b;
+}

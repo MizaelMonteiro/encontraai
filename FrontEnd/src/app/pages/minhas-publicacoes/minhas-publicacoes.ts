@@ -10,10 +10,9 @@ import { PublicacaoService } from '../../services/publicacao-service';
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './minhas-publicacoes.html',
-  styleUrl: './minhas-publicacoes.scss'
+  styleUrl: './minhas-publicacoes.scss',
 })
 export class MinhasPublicacoes implements OnInit {
-
   publicacoes: Publicacao[] = [];
   carregando = true;
   mensagemErro = '';
@@ -21,7 +20,7 @@ export class MinhasPublicacoes implements OnInit {
 
   constructor(
     private publicacaoService: PublicacaoService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
@@ -41,19 +40,16 @@ export class MinhasPublicacoes implements OnInit {
       error: (erro) => {
         console.error('Erro ao carregar publicações:', erro);
 
-        this.mensagemErro =
-          erro.error?.mensagem || 'Não foi possível carregar suas publicações.';
+        this.mensagemErro = erro.error?.mensagem || 'Não foi possível carregar suas publicações.';
 
         this.carregando = false;
         this.cdr.markForCheck();
-      }
+      },
     });
   }
 
   excluirPublicacao(id: number): void {
-    const confirmar = confirm(
-      'Tem certeza de que deseja excluir esta publicação?'
-    );
+    const confirmar = confirm('Tem certeza de que deseja excluir esta publicação?');
 
     if (!confirmar) return;
 
@@ -61,33 +57,24 @@ export class MinhasPublicacoes implements OnInit {
       next: () => {
         this.mensagemSucesso = 'Publicação excluída com sucesso!';
 
-        this.publicacoes = this.publicacoes.filter(
-          publicacao => publicacao.id !== id
-        );
+        this.publicacoes = this.publicacoes.filter((publicacao) => publicacao.id !== id);
 
         this.cdr.markForCheck();
       },
       error: (erro) => {
         console.error('Erro ao excluir publicação:', erro);
 
-        this.mensagemErro =
-          erro.error?.mensagem || 'Não foi possível excluir a publicação.';
+        this.mensagemErro = erro.error?.mensagem || 'Não foi possível excluir a publicação.';
 
         this.cdr.markForCheck();
-      }
+      },
     });
   }
 
-  alterarStatus(
-    id: number,
-    status: 'ativo' | 'em_negociacao' | 'recuperado'
-  ): void {
-
+  alterarStatus(id: number, status: 'ativo' | 'em_negociacao' | 'recuperado'): void {
     this.publicacaoService.alterarStatus(id, status).subscribe({
       next: () => {
-        const publicacao = this.publicacoes.find(
-          item => item.id === id
-        );
+        const publicacao = this.publicacoes.find((item) => item.id === id);
 
         if (publicacao) {
           publicacao.status = status;
@@ -101,12 +88,10 @@ export class MinhasPublicacoes implements OnInit {
       error: (erro) => {
         console.error('Erro ao atualizar status:', erro);
 
-        this.mensagemErro =
-          erro.error?.mensagem || 'Não foi possível atualizar o status.';
+        this.mensagemErro = erro.error?.mensagem || 'Não foi possível atualizar o status.';
 
         this.cdr.markForCheck();
-      }
+      },
     });
   }
-
 }

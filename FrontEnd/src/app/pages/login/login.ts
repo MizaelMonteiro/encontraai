@@ -11,10 +11,9 @@ import { AuthService } from '../../services/auth-service';
   standalone: true,
   imports: [FormsModule, CommonModule, RouterLink],
   templateUrl: './login.html',
-  styleUrl: './login.scss'
+  styleUrl: './login.scss',
 })
 export class Login {
-
   email = '';
   senha = '';
 
@@ -22,11 +21,10 @@ export class Login {
 
   constructor(
     private authService: AuthService,
-    private router: Router
+    private router: Router,
   ) {}
 
   entrar(): void {
-
     this.mensagemErro = '';
 
     if (!this.email || !this.senha) {
@@ -34,26 +32,21 @@ export class Login {
       return;
     }
 
-    this.authService.login({
-      email: this.email,
-      senha: this.senha
-    }).subscribe({
+    this.authService
+      .login({
+        email: this.email,
+        senha: this.senha,
+      })
+      .subscribe({
+        next: (resposta) => {
+          this.authService.salvarAutenticacao(resposta);
 
-      next: (resposta) => {
+          this.router.navigate(['/inicio']);
+        },
 
-        this.authService.salvarAutenticacao(resposta);
-
-        this.router.navigate(['/inicio']);
-
-      },
-
-      error: (erro) => {
-
-        this.mensagemErro =
-          erro.error?.mensagem || 'Erro ao realizar login.';
-
-      }
-
-    });
+        error: (erro) => {
+          this.mensagemErro = erro.error?.mensagem || 'Erro ao realizar login.';
+        },
+      });
   }
 }

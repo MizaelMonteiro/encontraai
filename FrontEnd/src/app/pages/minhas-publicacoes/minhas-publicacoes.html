@@ -23,134 +23,118 @@
     </div>
 
     @if (mensagemSucesso) {
-      <p class="mensagem sucesso">{{ mensagemSucesso }}</p>
+    <p class="mensagem sucesso">{{ mensagemSucesso }}</p>
     }
 
     @if (carregando) {
-      <p class="mensagem">Carregando suas publicações...</p>
+    <p class="mensagem">Carregando suas publicações...</p>
     }
 
     @if (mensagemErro) {
-      <p class="mensagem erro">{{ mensagemErro }}</p>
+    <p class="mensagem erro">{{ mensagemErro }}</p>
     }
 
     @if (!carregando && !mensagemErro && publicacoes.length === 0) {
-      <div class="vazio">
-        <h2>Você ainda não possui publicações.</h2>
+    <div class="vazio">
+      <h2>Você ainda não possui publicações.</h2>
 
-        <p>
-          Quando cadastrar um objeto perdido ou encontrado,
-          ele aparecerá aqui.
-        </p>
+      <p>
+        Quando cadastrar um objeto perdido ou encontrado,
+        ele aparecerá aqui.
+      </p>
 
-        <a routerLink="/nova-publicacao" class="botao-nova">
-          Criar publicação
-        </a>
-      </div>
+      <a routerLink="/nova-publicacao" class="botao-nova">
+        Criar publicação
+      </a>
+    </div>
     }
 
     @if (!carregando && publicacoes.length > 0) {
 
-      <div class="lista-publicacoes">
+    <div class="lista-publicacoes">
 
-        @for (publicacao of publicacoes; track publicacao.id) {
+      @for (publicacao of publicacoes; track publicacao.id) {
 
-          <article class="card-publicacao">
+      <article class="card-publicacao"
+        [class.publicacao-removida]="publicacao.status !== 'ativo' && publicacao.status !== 'em_negociacao' && publicacao.status !== 'recuperado'">
 
-            <div class="informacoes">
+        <div class="informacoes">
 
-              <span
-                class="tipo"
-                [class.perdido]="publicacao.tipo === 'perdido'"
-                [class.encontrado]="publicacao.tipo === 'encontrado'"
-              >
-                {{ publicacao.tipo === 'perdido' ? 'Objeto perdido' : 'Objeto encontrado' }}
-              </span>
+          <span class="tipo" [class.perdido]="publicacao.tipo === 'perdido'"
+            [class.encontrado]="publicacao.tipo === 'encontrado'">
+            {{ publicacao.tipo === 'perdido' ? 'Objeto perdido' : 'Objeto encontrado' }}
+          </span>
 
-              <h2>{{ publicacao.titulo }}</h2>
+          <h2>{{ publicacao.titulo }}</h2>
 
-              <p class="descricao">
-                {{ publicacao.descricao }}
-              </p>
+          <p class="descricao">
+            {{ publicacao.descricao }}
+          </p>
 
-              <div class="detalhes">
-                <span>Categoria: {{ publicacao.nome_categoria }}</span>
-                <span>Local: {{ publicacao.local }}</span>
-                <span>Data: {{ publicacao.data_ocorrencia | date:'dd/MM/yyyy' }}</span>
-              </div>
+          <div class="detalhes">
+            <span>Categoria: {{ publicacao.nome_categoria }}</span>
+            <span>Local: {{ publicacao.local }}</span>
+            <span>Data: {{ publicacao.data_ocorrencia | date:'dd/MM/yyyy' }}</span>
+          </div>
 
-              <span class="status">
-                Situação:
-                {{
-                  publicacao.status === 'ativo' ? 'Ativo' :
-                  publicacao.status === 'em_negociacao' ? 'Em negociação' :
-                  publicacao.status === 'recuperado' ? 'Recuperado' :
-                  publicacao.status
-                }}
-              </span>
+          <span class="status">
+            Situação:
+            {{
+            publicacao.status === 'ativo' ? 'Ativo' :
+            publicacao.status === 'em_negociacao' ? 'Em negociação' :
+            publicacao.status === 'recuperado' ? 'Recuperado' :
+            publicacao.status
+            }}
+          </span>
 
-              <div class="acoes">
+          <div class="acoes">
 
-                <a
-                  [routerLink]="['/publicacao', publicacao.id]"
-                  class="botao-detalhes"
-                >
-                  Ver detalhes
-                </a>
+            <a [routerLink]="['/publicacao', publicacao.id]" class="botao-detalhes">
+              Ver detalhes
+            </a>
 
-                <a
-                  [routerLink]="['/editar-publicacao', publicacao.id]"
-                  class="botao-editar"
-                >
-                  Editar
-                </a>
+            <a [routerLink]="['/editar-publicacao', publicacao.id]" class="botao-editar">
+              Editar
+            </a>
 
-                <button
-                  type="button"
-                  class="botao-excluir"
-                  (click)="excluirPublicacao(publicacao.id)"
-                >
-                  Excluir
-                </button>
+            <button type="button" class="botao-excluir" (click)="excluirPublicacao(publicacao.id)">
+              Excluir
+            </button>
 
-              </div>
+          </div>
 
-              @if (publicacao.status !== 'recuperado') {
+          @if (publicacao.status !== 'recuperado') {
 
-                <div class="controle-status">
+          <div class="controle-status">
 
-                  <label>Atualizar situação:</label>
+            <label>Atualizar situação:</label>
 
-                  <select
-                    #novoStatus
-                    [value]="publicacao.status"
-                    (change)="alterarStatus(
+            <select #novoStatus [value]="publicacao.status" (change)="alterarStatus(
                       publicacao.id,
                       $any(novoStatus).value
-                    )"
-                  >
-                    <option value="ativo">Ativo</option>
-                    <option value="em_negociacao">Em negociação</option>
-                    <option value="recuperado">Recuperado</option>
-                  </select>
+                    )">
+              <option value="ativo">Ativo</option>
+              <option value="em_negociacao">Em negociação</option>
+              <option value="recuperado">Recuperado</option>
+            </select>
 
-                </div>
+          </div>
 
-              } @else {
+          } @else {
 
-                <p class="finalizado">
-                  Esta publicação foi marcada como recuperada.
-                </p>
+          <p class="finalizado">
+            Esta publicação foi marcada como recuperada.
+          </p>
 
-              }
+          }
 
-            </div>
+        </div>
 
-          </article>
+      </article>
 
-        }
+      }
 
-      </div>
+    </div>
 
     }
 

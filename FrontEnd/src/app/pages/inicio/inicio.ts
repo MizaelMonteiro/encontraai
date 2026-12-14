@@ -18,10 +18,9 @@ import { RouterLink } from '@angular/router';
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './inicio.html',
-  styleUrl: './inicio.scss'
+  styleUrl: './inicio.scss',
 })
 export class Inicio implements OnInit {
-
   publicacoes: Publicacao[] = [];
   categorias: Categoria[] = [];
 
@@ -37,7 +36,7 @@ export class Inicio implements OnInit {
     private categoriaService: CategoriaService,
     private cdr: ChangeDetectorRef,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -54,7 +53,7 @@ export class Inicio implements OnInit {
       },
       error: (erro) => {
         console.error('Erro ao carregar categorias:', erro);
-      }
+      },
     });
   }
 
@@ -76,7 +75,7 @@ export class Inicio implements OnInit {
         this.carregando = false;
 
         this.cdr.markForCheck();
-      }
+      },
     });
   }
 

@@ -22,18 +22,13 @@
       <div class="campo">
         <label for="motivo">Motivo da denúncia</label>
 
-        <select
-          id="motivo"
-          name="motivo"
-          [(ngModel)]="dados.motivo"
-          required
-        >
+        <select id="motivo" name="motivo" [(ngModel)]="dados.motivo" required>
           <option value="">Selecione um motivo</option>
 
           @for (motivo of motivos; track motivo) {
-            <option [value]="motivo">
-              {{ motivo }}
-            </option>
+          <option [value]="motivo">
+            {{ motivo }}
+          </option>
           }
         </select>
       </div>
@@ -41,21 +36,16 @@
       <div class="campo">
         <label for="descricao">Descrição adicional</label>
 
-        <textarea
-          id="descricao"
-          name="descricao"
-          [(ngModel)]="dados.descricao"
-          rows="5"
-          placeholder="Explique o motivo da denúncia, se necessário..."
-        ></textarea>
+        <textarea id="descricao" name="descricao" [(ngModel)]="dados.descricao" rows="5"
+          placeholder="Explique o motivo da denúncia, se necessário..."></textarea>
       </div>
 
       @if (mensagemErro) {
-        <p class="mensagem erro">{{ mensagemErro }}</p>
+      <p class="mensagem erro">{{ mensagemErro }}</p>
       }
 
       @if (mensagemSucesso) {
-        <p class="mensagem sucesso">{{ mensagemSucesso }}</p>
+      <p class="mensagem sucesso">{{ mensagemSucesso }}</p>
       }
 
       <button type="submit" [disabled]="carregando">
